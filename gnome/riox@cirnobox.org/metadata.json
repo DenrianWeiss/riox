@@ -1,0 +1,8 @@
+{
+  "uuid": "riox@cirnobox.org",
+  "name": "Riox 窗口共享",
+  "description": "为本机 Riox 提供窗口识别、通知访问和独立虚拟会话隐私屏。请在 Riox 中分别开启窗口共享和通知发送。可从顶栏停止自动共享。扩展不会开放网络端口或授予远程控制。",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "session-modes": ["user"],
+  "version": 4
+}

@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+
+.kotlin/
+
+# Android Studio native builds and local signing
+.cxx/
+.externalNativeBuild/
+*.jks
+*.keystore
+/signing.properties

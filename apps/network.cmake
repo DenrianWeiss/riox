@@ -1,0 +1,51 @@
+# Only the standalone UI owns service startup. SDK and CLI builds stay Go-free.
+set(RIOX_NETWORK_BINARY "" CACHE FILEPATH "Prebuilt local network helper for the target platform")
+set(helper_name "srvxd${CMAKE_EXECUTABLE_SUFFIX}")
+if(RIOX_NETWORK_BINARY)
+    set(network_binary "${RIOX_NETWORK_BINARY}")
+    if(NOT EXISTS "${network_binary}")
+        message(FATAL_ERROR "Missing RIOX_NETWORK_BINARY: ${network_binary}")
+    endif()
+else()
+    find_program(RIOX_GO go REQUIRED)
+    string(TOLOWER "${CMAKE_SYSTEM_NAME}" target_os)
+    string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" cpu)
+    if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+        set(cpu "${CMAKE_OSX_ARCHITECTURES}")
+    elseif(CMAKE_GENERATOR_PLATFORM)
+        string(TOLOWER "${CMAKE_GENERATOR_PLATFORM}" cpu)
+    elseif(MINGW AND CMAKE_C_COMPILER MATCHES "aarch64-")
+        set(cpu arm64)
+    elseif(MINGW AND CMAKE_C_COMPILER MATCHES "x86_64-")
+        set(cpu amd64)
+    endif()
+    if(cpu MATCHES "^(amd64|x86_64|x64)$")
+        set(target_arch amd64)
+    elseif(cpu MATCHES "^(arm64|aarch64)$")
+        set(target_arch arm64)
+    else()
+        message(FATAL_ERROR "Set RIOX_NETWORK_BINARY for target ${cpu}")
+    endif()
+    set(network_binary "${CMAKE_CURRENT_BINARY_DIR}/network/${helper_name}")
+    set(network_source "${CMAKE_CURRENT_SOURCE_DIR}/../srvx")
+    file(GLOB_RECURSE network_sources CONFIGURE_DEPENDS "${network_source}/*.go")
+    add_custom_command(OUTPUT "${network_binary}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/network"
+        COMMAND "${CMAKE_COMMAND}" -E env GOOS=${target_os} GOARCH=${target_arch}
+            "${RIOX_GO}" build -o "${network_binary}" ./cmd/srvxd
+        WORKING_DIRECTORY "${network_source}"
+        DEPENDS ${network_sources} "${network_source}/go.mod" "${network_source}/go.sum"
+        VERBATIM)
+endif()
+add_custom_target(riox_network DEPENDS "${network_binary}")
+add_dependencies(Riox riox_network)
+set_property(TARGET Riox APPEND PROPERTY LINK_DEPENDS "${network_binary}")
+if(APPLE)
+    set(network_dir "$<TARGET_BUNDLE_DIR:Riox>/Contents/Helpers")
+else()
+    set(network_dir "$<TARGET_FILE_DIR:Riox>")
+    install(PROGRAMS "${network_binary}" DESTINATION bin RENAME "${helper_name}")
+endif()
+add_custom_command(TARGET Riox POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${network_binary}" "${network_dir}/${helper_name}"
+    VERBATIM)

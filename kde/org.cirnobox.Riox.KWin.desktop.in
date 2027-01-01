@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Riox KWin window sharing
+Name[zh_CN]=Riox KWin 窗口共享
+NoDisplay=true
+Exec=@RIOXD@
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1

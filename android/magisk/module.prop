@@ -1,0 +1,6 @@
+id=cirnobox_riox
+name=Riox for Android
+version=0.1
+versionCode=1
+author=cirnobox
+description=Start the Riox foreground service after first unlock. Requires Root and the startup switch in Riox.

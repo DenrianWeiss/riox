@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Riox
+GenericName=Remote Applications
+Exec=Riox
+Icon=org.cirnobox.Riox
+Categories=Network;RemoteAccess;
+Terminal=false
+Actions=Launcher;
+
+[Desktop Action Launcher]
+Name=Launch remote application
+Name[zh_CN]=启动远程应用
+Exec=Riox --launcher

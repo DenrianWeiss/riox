@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>LABEL</title>
+<style>body{margin:8%;font:24px system-ui;color:#fff;background:#183052}h1{font-size:2.4em}p{opacity:.9}</style>
+<h1>Riox</h1><p>Browser window streaming</p><p id="result">Waiting for remote input</p>
+<script>
+document.addEventListener('click',()=>{if(!document.title.includes('accepted'))document.title='LABEL clicked'});
+document.addEventListener('keydown',e=>{
+ if(e.code!='KeyK' && e.key.toLowerCase()!='k' && e.keyCode!=75)return;
+ document.body.style.background='#126453';
+ document.title='LABEL accepted';
+ document.querySelector('#result').textContent='Received key K';
+});
+</script>

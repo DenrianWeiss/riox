@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+ <assemblyIdentity name="Cirnobox.Riox" version="@RIOX_IDENTITY_VERSION@" type="win32"/>
+ <msix xmlns="urn:schemas-microsoft-com:msix.v1" publisher="@RIOX_PUBLISHER@" packageName="Cirnobox.Riox" applicationId="Riox"/>
+</assembly>

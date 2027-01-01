@@ -1,0 +1,6 @@
+libwlroots-0.19.so libwlroots-0.19
+libseat.so.1 libseat1
+libliftoff.so.0 libliftoff0
+libxcb-composite.so.0 libxcb-composite0
+libxcb-errors.so.0 libxcb-errors0
+libxcb-ewmh.so.2 libxcb-ewmh2

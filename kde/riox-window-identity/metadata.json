@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "riox-window-identity",
+        "Name": "Riox window sharing",
+        "Name[zh_CN]": "Riox 窗口共享",
+        "Description": "Match application icons and verify windows selected for automatic sharing",
+        "Description[zh_CN]": "识别应用图标并核对已授权自动共享的窗口",
+        "Authors": [{ "Name": "Cirnobox" }],
+        "Version": "1.1.1",
+        "Icon": "preferences-system-windows",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

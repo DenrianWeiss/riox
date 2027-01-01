@@ -1,0 +1,64 @@
+# Out-of-tree builds, test runs and release packages
+/build/
+/build-*/
+/build_*/
+/cmake-build-*/
+/dist/
+/out/
+/Testing/
+/_deps/
+
+# macOS distribution and local signing files
+*.xcarchive/
+*.xcdistributionlogs/
+*.xcresult/
+/Riox.app/
+/macos-arm64.zip
+*.p12
+AuthKey_*.p8
+*.provisionprofile
+
+# Local CMake, Ninja and Qt files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+CMakeUserPresets.json
+compile_commands.json
+install_manifest.txt
+/CMakeScripts/
+/Makefile
+/build.ninja
+/.ninja_*
+*.user
+*.user.*
+*.dSYM/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Local tools and editor state
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.vs/
+*.xcuserstate
+xcuserdata/
+*.swp
+/.env
+/.env.local
+
+# Internal files and directories
+docs-int/
+design/
